@@ -1,0 +1,45 @@
+<h:GamePage x:Class="Traveler.Princess.PrincessPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:h="clr-namespace:Traveler" xmlns:p="clr-namespace:Traveler.Princess"
+    FontFamily="Segoe UI Variable Text, Microsoft YaHei UI" FontSize="14"
+    Foreground="{DynamicResource Ink}" Background="{DynamicResource Canvas}"
+    UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <h:GamePage.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="../Dream/GuideTheme.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </h:GamePage.Resources>
+  <Border Background="{DynamicResource Canvas}" Padding="8,2,8,4">
+    <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <DockPanel Margin="3,2,3,12">
+      <Button x:Name="RefreshButton" Content="刷新" DockPanel.Dock="Right" VerticalAlignment="Center" Click="RefreshClick"/>
+      <Button x:Name="InstallButton" Content="安装连接组件" DockPanel.Dock="Right" Margin="0,0,8,0" VerticalAlignment="Center"
+              Visibility="Collapsed" Style="{StaticResource Primary}" Click="InstallClick"/>
+      <TextBlock x:Name="Connection" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"
+                 TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+    </DockPanel>
+    <TabControl x:Name="Tabs" Grid.Row="1">
+      <TabControl.Resources>
+        <Style TargetType="p:PrincessValuesView">
+          <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+          <Setter Property="FontWeight" Value="Normal"/>
+        </Style>
+        <Style TargetType="p:PrincessItemsView">
+          <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+          <Setter Property="FontWeight" Value="Normal"/>
+        </Style>
+      </TabControl.Resources>
+      <TabItem Header="基础" Padding="17,6"><p:PrincessValuesView x:Name="BaseView" Margin="0,12,0,0"/></TabItem>
+      <TabItem Header="属性" Padding="17,6"><p:PrincessValuesView x:Name="StatsView" Grouped="True" Margin="0,12,0,0"/></TabItem>
+      <TabItem x:Name="InventoryTab" Header="道具" Padding="17,6"><p:PrincessItemsView x:Name="ItemsView" Margin="0,12,0,0"/></TabItem>
+      <TabItem Header="人物好感" Padding="17,6"><p:PrincessValuesView x:Name="FriendsView" Margin="0,12,0,0"/></TabItem>
+    </TabControl>
+    <TextBlock x:Name="Notice" Grid.Row="2" Margin="3,8,3,0" Visibility="Collapsed" TextWrapping="Wrap"
+               AutomationProperties.LiveSetting="Polite"/>
+    </Grid>
+  </Border>
+</h:GamePage>

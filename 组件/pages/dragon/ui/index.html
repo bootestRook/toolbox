@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>龙之剑 · 存档工坊</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="loadout.css" />
+    <link rel="stylesheet" href="handbook.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div id="scene" aria-hidden="true"></div>
+        <div class="herotext">
+          <h1>存档工坊</h1>
+          <button id="slotButton" class="slot glass" aria-haspopup="dialog">
+            <i data-i="folder"></i><span id="slotLabel">选择存档</span><i data-i="chevrons"></i>
+          </button>
+        </div>
+      </header>
+      <div class="toolbar">
+        <nav class="tabs glass" aria-label="修改类别">
+          <span id="lens"></span>
+          <button data-tab="wallet" aria-pressed="true"><i data-i="wallet"></i>货币</button
+          ><button data-tab="items" aria-pressed="false"><i data-i="bag"></i>道具</button
+          ><button data-tab="gear" aria-pressed="false"><i data-i="gear"></i>装备</button>
+        </nav>
+        <div class="tools">
+          <button id="refresh" class="tool" title="刷新存档">
+            <i data-i="refresh"></i><span>刷新</span></button
+          ><button id="backups" class="tool" title="打开当前存档的备份文件夹">
+            <i data-i="history"></i><span>备份</span>
+          </button>
+        </div>
+      </div>
+      <section id="pane" aria-busy="true"><div class="empty">正在读取存档…</div></section>
+      <div id="status" role="status" aria-live="polite"></div>
+    </main>
+    <dialog id="slotSheet">
+      <div class="sheetTitle">
+        <h2>选择存档</h2>
+        <button id="dismiss" class="circle" aria-label="关闭"><i data-i="close"></i></button>
+      </div>
+      <div id="slotList"></div>
+      <button id="chooseFile" class="wide secondary"><i data-i="folder"></i>打开其他存档…</button>
+    </dialog>
+    <dialog id="equipmentSheet" aria-label="编辑装备">
+      <div class="sheetTitle">
+        <h2>编辑装备</h2>
+        <button id="closeEquipment" class="circle" aria-label="关闭装备编辑">
+          <i data-i="close"></i>
+        </button>
+      </div>
+      <div id="equipmentForm"></div>
+      <p id="equipmentError" role="alert" hidden></p>
+    </dialog>
+    <script src="loadout.js"></script>
+    <script src="app.js"></script>
+  <script src="qrc:///qtwebchannel/qwebchannel.js"></script><script src="channel.js"></script></body>
+</html>

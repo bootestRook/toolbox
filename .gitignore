@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+.venv/
+bin/
+obj/
+*.log
+
+# Compiled files and runtime redistributables are shipped in the release EXE.
+/运行库/
+/单文件版/
+/旅人工具箱.exe
+/组件/*.exe
+/组件/**/*.dll
+/模组/*.zip
+/模组/**/*.dll
+
+# Runtime data may contain player builds, logs and installation backups.
+/部署备份/
+/资料/*
+!/资料/不问凡尘/
+!/资料/挂机破坏神/
+!/资料/生存日志/
+!/资料/太吾异世劫/
+/资料/*/*
+!/资料/不问凡尘/licenses/
+!/资料/挂机破坏神/licenses/
+!/资料/生存日志/licenses/
+!/资料/太吾异世劫/catalog.json

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>旅人工具箱</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip" href="#main">跳到游戏库</a>
+<div id="layout">
+<aside>
+<div class="brand"><img src="手册.ico" alt=""><strong>旅人工具箱</strong></div>
+<nav aria-label="主导航"><button id="home" class="navhome" aria-current="page"><span aria-hidden="true" class="glyph"></span>游戏库</button></nav>
+<div class="sideheading">我的游戏</div><div id="navgames"></div>
+</aside>
+<main id="main" tabindex="-1">
+<header><div class="crumb">游戏库</div>
+<label class="search"><span aria-hidden="true" class="glyph"></span><input id="search" placeholder="搜索游戏或功能" autocomplete="off" aria-label="搜索游戏或功能"><kbd>Ctrl K</kbd></label></header>
+<section id="library"></section>
+</main></div>
+
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script><script src="game.js"></script></body></html>
